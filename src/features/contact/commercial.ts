@@ -9,3 +9,4 @@ export function commercialHref(phone: unknown, message: string) {
     ? `https://wa.me/${parsed.data}?text=${encodeURIComponent(message)}`
     : "#contacto";
 }
+export const commercialNumber = import.meta.env["VITE_WHATSAPP_NUMBER"] ?? "5491133541466";

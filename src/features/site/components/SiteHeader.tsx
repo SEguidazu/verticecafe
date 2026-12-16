@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Menu } from "lucide-react";
+import { Menu, Instagram, Mail } from "lucide-react";
 import {
   Sheet,
   SheetContent,
@@ -9,7 +9,7 @@ import {
 } from "@/components/ui/sheet";
 import { CommercialLink } from "@/features/contact/components/CommercialLink";
 import { Logo } from "@/features/brand/Logo";
-import { NAV_ITEMS } from "@/features/site/data/site.content";
+import { NAV_ITEMS, SITE, navigationHref } from "@/features/site/data/site.content";
 import { cn } from "@/lib/utils";
 
 function useActiveSection(ids: readonly string[]) {
@@ -38,15 +38,16 @@ function useActiveSection(ids: readonly string[]) {
 
 const ids = NAV_ITEMS.map((n) => n.id);
 
-export function SiteHeader() {
-  const active = useActiveSection(ids);
+export function SiteHeader({ gastronomy = false }: { gastronomy?: boolean }) {
+  const section = useActiveSection(ids);
+  const active = gastronomy ? "gastronomia" : section;
   const [open, setOpen] = useState(false);
 
   return (
     <header className="sticky top-0 z-40 border-b border-white/10 bg-primary text-white">
       <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-[4%]">
         <a
-          href="#inicio"
+          href={navigationHref("inicio", gastronomy)}
           className="inline-flex min-h-11 items-center gap-2.5 text-primary-foreground"
           aria-label="VÉRTICE, ir al inicio"
         >
@@ -66,7 +67,7 @@ export function SiteHeader() {
             {NAV_ITEMS.map((item) => (
               <li key={item.id}>
                 <a
-                  href={`#${item.id}`}
+                  href={navigationHref(item.id, gastronomy)}
                   aria-current={active === item.id ? "true" : undefined}
                   className={cn(
                     "inline-flex min-h-11 items-center px-2 text-[11px] xl:text-xs font-bold uppercase tracking-wide transition-colors hover:text-gold-light",
@@ -82,8 +83,26 @@ export function SiteHeader() {
           </ul>
         </nav>
 
-        <div className="hidden sm:block">
-          <CommercialLink header />
+        <div className="hidden sm:flex items-center gap-2">
+          {gastronomy && (
+            <div className="hidden min-[1120px]:flex border-l border-white/40 pl-2">
+              <a
+                href={SITE.instagramUrl}
+                aria-label="Instagram de Vértice"
+                className="grid size-11 place-items-center"
+              >
+                <Instagram size={19} />
+              </a>
+              <a
+                href={`mailto:${SITE.email}`}
+                aria-label="Correo de Vértice"
+                className="grid size-11 place-items-center"
+              >
+                <Mail size={19} />
+              </a>
+            </div>
+          )}
+          <CommercialLink proposal={gastronomy} header />
         </div>
 
         <Sheet open={open} onOpenChange={setOpen}>
@@ -106,7 +125,7 @@ export function SiteHeader() {
                 {NAV_ITEMS.map((item) => (
                   <li key={item.id}>
                     <a
-                      href={`#${item.id}`}
+                      href={navigationHref(item.id, gastronomy)}
                       onClick={() => setOpen(false)}
                       aria-current={active === item.id ? "true" : undefined}
                       className={cn(
@@ -120,7 +139,7 @@ export function SiteHeader() {
                 ))}
               </ul>
             </nav>
-            <CommercialLink header onClick={() => setOpen(false)} />
+            <CommercialLink proposal={gastronomy} header onClick={() => setOpen(false)} />
           </SheetContent>
         </Sheet>
       </div>

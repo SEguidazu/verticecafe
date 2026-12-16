@@ -1,7 +1,7 @@
 import { Logo } from "@/features/brand/Logo";
-import { NAV_ITEMS, SITE } from "@/features/site/data/site.content";
+import { NAV_ITEMS, SITE, navigationHref } from "@/features/site/data/site.content";
 
-export function SiteFooter() {
+export function SiteFooter({ gastronomy = false }: { gastronomy?: boolean }) {
   return (
     <footer className="bg-primary text-primary-foreground">
       <div className="mx-auto flex max-w-6xl flex-col gap-10 px-5 py-16 md:flex-row md:items-start md:justify-between md:px-8">
@@ -17,7 +17,7 @@ export function SiteFooter() {
             {NAV_ITEMS.map((n) => (
               <li key={n.id}>
                 <a
-                  href={`#${n.id}`}
+                  href={navigationHref(n.id, gastronomy)}
                   className="inline-flex min-h-11 items-center text-sm text-primary-foreground/80 hover:text-primary-foreground"
                 >
                   {n.label}

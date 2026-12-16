@@ -62,3 +62,8 @@ export const PROFESSIONAL_PILLARS = [
     text: "Un canal directo para conversar sobre la propuesta adecuada para tu negocio.",
   },
 ];
+
+export function navigationHref(id: (typeof NAV_ITEMS)[number]["id"], gastronomy = false) {
+  if (id === "gastronomia") return "/gastronomia";
+  return gastronomy && id !== "contacto" ? "/#" + id : "#" + id;
+}
