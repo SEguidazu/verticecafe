@@ -38,10 +38,9 @@ function Index() {
       <SiteHeader />
       <main id="contenido">
         <Hero />
-
         <CatalogSection />
-        <Professionals />
         <Essence />
+        <Professionals />
         <ContactSection />
       </main>
       <SiteFooter />

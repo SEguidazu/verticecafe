@@ -15,16 +15,23 @@ import { cn } from "@/lib/utils";
 function useActiveSection(ids: readonly string[]) {
   const [active, setActive] = useState<string>("inicio");
   useEffect(() => {
-    const sections = ids.map((id) => document.getElementById(id));
     function update() {
-      const current = sections
-        .filter((section) => section && section.getBoundingClientRect().top <= 88)
-        .sort((a, b) => (b?.offsetTop ?? 0) - (a?.offsetTop ?? 0))[0];
+      const current = ids
+        .map((id) => ({
+          id,
+          top: document.getElementById(id)?.getBoundingClientRect().top ?? Infinity,
+        }))
+        .filter((section) => section.top <= 88)
+        .sort((a, b) => b.top - a.top)[0];
       setActive(current?.id ?? "inicio");
     }
     update();
     window.addEventListener("scroll", update, { passive: true });
-    return () => window.removeEventListener("scroll", update);
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
   }, [ids]);
   return active;
 }
