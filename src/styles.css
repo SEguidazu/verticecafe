@@ -86,7 +86,7 @@
   --card-foreground: oklch(0.205 0.027 50);
   --popover: oklch(0.982 0.01 88);
   --popover-foreground: oklch(0.205 0.027 50);
-  --primary: oklch(0.205 0.027 50);
+  --primary: #17201b;
   --primary-foreground: oklch(0.963 0.017 88);
   --secondary: oklch(0.925 0.025 85);
   --secondary-foreground: oklch(0.205 0.027 50);
@@ -137,3 +137,37 @@
   background-image: var(--gradient-hero);
 }
 
+
+
+/* Encuadres de la taza y los granos de la referencia del cliente. */
+.latte {
+ width: 58%;
+ background: url("./assets/portada.png") right 10% / 172.42% 372% no-repeat;
+ mask-image: linear-gradient(to right, transparent, black 24%);
+}
+.beans {
+ width: 16%;
+ background: url("./assets/portada.png") left 99.5% / 640% 1110% no-repeat;
+ mask-image: linear-gradient(to left, transparent, black 30%);
+}
+@media (max-width: 767px) {
+ #inicio {padding-bottom: 40vw}
+ .latte {
+ top: auto;
+ width: 100%;
+ height: 44vw;
+ background-size: 210% 372%;
+ background-position: 97% 10%;
+ mask-image: linear-gradient(transparent, black 25%);
+ }
+}
+.sample-pack {
+ display:block;
+ position:relative;
+ margin:auto;
+ width:94%;
+ aspect-ratio:.74;
+ border-radius:2% 2% 6% 6%;
+ background:linear-gradient(to bottom,#e1d6c6 2%,#fff9ed 4%,#d6c8b6 5%,transparent 7%,transparent 95%,#c8b6a1 99%),linear-gradient(95deg,#cdbca4,#fff9f0 12%,#faf4ea 70%,#f0e4d3 91%,#bbac95);
+ box-shadow:0 5px 6px -3px #4f2e1570,inset 0 0 4px #ac927566;
+}

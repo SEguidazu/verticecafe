@@ -1,76 +1,130 @@
-import type { CoffeeProduct, UpcomingCoffee } from "./types";
-
-/**
- * Mock repository. Replace the bodies with Sanity (GROQ) queries later;
- * components only depend on these functions and the types.
- */
-const PRODUCTS: CoffeeProduct[] = [
+import type { CoffeeProduct } from "./types";
+const products: CoffeeProduct[] = [
   {
-    slug: "santos-cerrado",
-    name: "Santos Cerrado",
+    slug: "bolivia",
+    country: "Bolivia",
+    name: "Red Catuaí · La Paz",
+    supplierScore: 82,
+    sensoryProfile: "Cacao y nuez pecana, con marcada acidez y suave dulzor afrutado.",
+    altitude: "1.850 m s. n. m.",
+    variety: "Red Catuaí",
+    process: "Lavado",
+    label: "/cafes/bolivia-etiqueta.png",
+    pack: "",
+  },
+  {
+    slug: "bourbon",
     country: "Brasil",
-    colorId: "#325D29",
-    species: "Arábica",
-    variety: "Mundo Novo",
+    name: "Bourbon · Cerrado Mineiro",
+    supplierScore: 84,
+    sensoryProfile: "Acidez equilibrada, predominio de chocolate, textura cremosa y alta dulzura.",
+    altitude: "1.120 m s. n. m.",
+    variety: "Bourbon",
     process: "Natural",
-    region: "Cerrado Mineiro, Minas Gerais",
-    altitude: "900–1.000 m",
-    screen: "17/18",
-    supplierScore: 81,
-    sensoryProfile: "Frutos secos, cacao, cuerpo pleno y baja acidez.",
-    format: "Café en grano",
-    presentation: "1 kg",
+    label: "/cafes/bourbon-etiqueta.jpeg",
+    pack: "",
   },
   {
-    slug: "santos-lavado",
-    name: "Santos Lavado",
+    slug: "pedra-azul",
     country: "Brasil",
-    colorId: "#045190",
-    species: "Arábica",
-    variety: "Catuaí Amarelo",
-    process: "Lavado",
-    region: "Brejetuba, Espírito Santo",
-    altitude: "920 m",
-    screen: "17/18",
-    supplierScore: 85,
-    sensoryProfile: "Notas florales y cítricas, frutilla, mora y azúcar mascabo.",
-    format: "Café en grano",
-    presentation: "1 kg",
+    name: "Pedra Azul",
+    supplierScore: 80,
+    sensoryProfile:
+      "Notas frutales, dulzor y fina acidez. Cuerpo equilibrado, aroma intenso y final persistente.",
+    altitude: "Más de 900 m s. n. m.",
+    variety: "Blend de variedades",
+    process: "Natural",
+    label: "/cafes/pedra-azul-etiqueta.jpeg",
+    pack: "",
   },
   {
-    slug: "colombia-supremo",
-    name: "Colombia Supremo",
+    slug: "brasil-catuai",
+    country: "Brasil",
+    name: "Catuaí · Sul de Minas",
+    supplierScore: 87,
+    sensoryProfile: "Moras, especias, notas avinadas, frambuesa, caramelo, frutilla y chocolate.",
+    altitude: "1.250 m s. n. m.",
+    variety: "Catuaí",
+    process: "Natural",
+    label: "/cafes/brasil-catuai-etiqueta.png",
+    pack: "",
+  },
+  {
+    slug: "excelso",
     country: "Colombia",
-    colorId: "#D79805",
-    species: "Arábica",
-    variety: "Castillo",
+    name: "Excelso",
+    supplierScore: 81,
+    sensoryProfile:
+      "Perfil equilibrado con notas dulces y achocolatadas, frutos secos y un toque cítrico sutil.",
+    altitude: "800–2.000 m s. n. m.",
+    variety: "Castillo 60%, Caturra 30% y Típica 10%",
     process: "Lavado",
-    region: "Valle del Cauca",
-    altitude: "1.400–1.700 m",
-    screen: "17/18",
+    label: "/cafes/excelso-etiqueta.jpeg",
+    pack: "",
+  },
+  {
+    slug: "guanes",
+    country: "Colombia",
+    name: "Guanes Santander",
     supplierScore: 83,
-    sensoryProfile: "Caramelo, cacao, frutal suave, acidez media y cuerpo medio.",
-    format: "Café en grano",
-    presentation: "1 kg",
+    sensoryProfile:
+      "Chocolate, almendras, vainilla y frutos amarillos. Acidez y cuerpo medio bajos.",
+    altitude: "1.600–1.800 m s. n. m.",
+    variety: "Castillo 57%, Caturra 39% y Típica 4%",
+    process: "Lavado",
+    label: "/cafes/guanes-etiqueta.jpeg",
+    pack: "",
+  },
+  {
+    slug: "costa-rica",
+    country: "Costa Rica",
+    name: "Yellow Honey · West Valley",
+    supplierScore: 87,
+    sensoryProfile:
+      "Azúcar, cereza deshidratada, chocolate, manzana cocida, especias y frutas tropicales deshidratadas.",
+    altitude: "1.700 m s. n. m.",
+    variety: "SL28",
+    process: "Yellow Honey",
+    label: "/cafes/costa-rica-etiqueta.png",
+    pack: "",
+  },
+  {
+    slug: "el-salvador",
+    country: "El Salvador",
+    name: "Blend · Chalatenango",
+    supplierScore: 83,
+    sensoryProfile: "Cacao y frutas con acidez y dulzor equilibrados.",
+    altitude: "1.200 m s. n. m.",
+    variety: "Blend",
+    process: "Lavado",
+    label: "/cafes/el-salvador-etiqueta.png",
+    pack: "",
+  },
+  {
+    slug: "etiopia",
+    country: "Etiopía",
+    name: "Blend · Gedeb",
+    supplierScore: 88,
+    sensoryProfile: "Lima, chocolate con leche, cereza, arándanos y mango.",
+    altitude: "2.100 m s. n. m.",
+    variety: "Blend",
+    process: "Natural",
+    label: "/cafes/etiopia-etiqueta.png",
+    pack: "",
+  },
+  {
+    slug: "peru",
+    country: "Perú",
+    name: "Catuaí · Jaén",
+    supplierScore: 87,
+    sensoryProfile: "Moras y ciruela, notas especiadas de cardamomo y un toque cítrico de lima.",
+    altitude: "1.800 m s. n. m.",
+    variety: "Catuaí",
+    process: "Natural",
+    label: "/cafes/peru-etiqueta.png",
+    pack: "",
   },
 ];
-
-const UPCOMING: UpcomingCoffee[] = [
-  { slug: "brasil-bourbon", country: "Brasil", name: "Bourbon Fazenda Mossa Senhora Aparecida" },
-  { slug: "colombia-huila", country: "Colombia", name: "Huila" },
-  { slug: "costa-rica-tarrazu", country: "Costa Rica", name: "Tarrazú" },
-  { slug: "peru-cajamarca", country: "Perú", name: "Cajamarca" },
-  { slug: "guatemala-antigua", country: "Guatemala", name: "Antigua" },
-];
-
-export const SCORE_DISCLAIMER =
-  "Puntaje informado por el proveedor. No constituye una certificación SCA.";
-
-export function getAvailableCoffees(): CoffeeProduct[] {
-  return PRODUCTS;
+export function getCoffees(): readonly CoffeeProduct[] {
+  return products;
 }
-
-export function getUpcomingCoffees(): UpcomingCoffee[] {
-  return UPCOMING;
-}
-

@@ -1,18 +1,14 @@
+import logo from "@/assets/logo-vertice.svg";
 import { cn } from "@/lib/utils";
-import logo from "@/assets/VERTICE_LOGO.jpeg";
 
-/**
- * Official logo slot. Only the approved file VERTICE_LOGO.jpeg may be used here,
- * unaltered.
- */
-const LOGO_SRC = logo;
-
-export function Logo({ className, imgClassName }: { className?: string; imgClassName?: string }) {
-  if (LOGO_SRC) {
-    return <img src={LOGO_SRC} alt="VÉRTICE" className={cn("h-10 w-auto", imgClassName)} />;
-  }
-  return null;
+export function Logo({ imgClassName }: { imgClassName?: string }) {
+  return (
+    <img
+      src={logo}
+      width="160"
+      height="196"
+      alt="Vértice"
+      className={cn("h-14 w-auto", imgClassName)}
+    />
+  );
 }
-
-export const HAS_OFFICIAL_LOGO = LOGO_SRC !== null;
-

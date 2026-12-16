@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowRight, Menu } from "lucide-react";
+import { Menu } from "lucide-react";
 import {
   Sheet,
   SheetContent,
@@ -7,27 +7,24 @@ import {
   SheetTrigger,
   SheetDescription,
 } from "@/components/ui/sheet";
+import { CommercialLink } from "@/features/contact/components/CommercialLink";
 import { Logo } from "@/features/brand/Logo";
 import { NAV_ITEMS } from "@/features/site/data/site.content";
 import { cn } from "@/lib/utils";
 
 function useActiveSection(ids: readonly string[]) {
-  const [active, setActive] = useState<string>("");
+  const [active, setActive] = useState<string>("inicio");
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]) setActive(visible[0].target.id);
-      },
-      { rootMargin: "-40% 0px -55% 0px", threshold: [0, 0.25, 0.5] },
-    );
-    ids.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-    return () => observer.disconnect();
+    const sections = ids.map((id) => document.getElementById(id));
+    function update() {
+      const current = sections
+        .filter((section) => section && section.getBoundingClientRect().top <= 88)
+        .sort((a, b) => (b?.offsetTop ?? 0) - (a?.offsetTop ?? 0))[0];
+      setActive(current?.id ?? "inicio");
+    }
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
   }, [ids]);
   return active;
 }
@@ -39,34 +36,36 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-[#092820]/95 text-primary-foreground backdrop-blur">
-      <div className="mx-auto flex h-[4.75rem] max-w-7xl items-center justify-between gap-4 px-5 md:px-8">
+    <header className="sticky top-0 z-40 border-b border-white/10 bg-primary text-white">
+      <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-[4%]">
         <a
           href="#inicio"
           className="inline-flex min-h-11 items-center gap-2.5 text-primary-foreground"
           aria-label="VÉRTICE, ir al inicio"
         >
-          <Logo imgClassName="h-11 w-14 rounded-sm object-cover object-center" />
-          <span className="hidden border-l border-primary-foreground/35 pl-3 sm:flex sm:flex-col sm:leading-none">
-            <span className="font-display text-xl font-semibold tracking-[0.16em]">VÉRTICE</span>
-            <span className="mt-1 text-[0.52rem] font-semibold tracking-[0.22em] text-primary-foreground/75">
+          <Logo imgClassName="h-14 rounded-sm bg-[#f5e1c6] p-1" />
+          <span className="flex flex-col leading-none">
+            <span className="font-display text-xl lg:text-2xl xl:text-3xl font-semibold tracking-[0.16em]">
+              VÉRTICE
+            </span>
+            <span className="mt-1 text-[0.52rem] xl:text-[0.65rem] font-semibold tracking-[0.22em] text-primary-foreground/75">
               CAFÉ DE ESPECIALIDAD
             </span>
           </span>
         </a>
 
-        <nav aria-label="Principal" className="hidden lg:block">
-          <ul className="flex items-center gap-1">
+        <nav aria-label="Principal" className="hidden lg:block border-l border-white/40 pl-4">
+          <ul className="flex items-center gap-[1vw]">
             {NAV_ITEMS.map((item) => (
               <li key={item.id}>
                 <a
                   href={`#${item.id}`}
                   aria-current={active === item.id ? "true" : undefined}
                   className={cn(
-                    "inline-flex min-h-11 items-center px-3 text-sm transition-colors hover:text-foreground",
+                    "inline-flex min-h-11 items-center px-2 text-[11px] xl:text-xs font-bold uppercase tracking-wide transition-colors hover:text-gold-light",
                     active === item.id
                       ? "text-primary-foreground underline decoration-gold-light decoration-2 underline-offset-8"
-                      : "text-primary-foreground/70",
+                      : "text-white",
                   )}
                 >
                   {item.label}
@@ -76,24 +75,21 @@ export function SiteHeader() {
           </ul>
         </nav>
 
-        <a
-          href="#contacto"
-          className="hidden min-h-11 items-center gap-2 rounded-md bg-[#f1d099] px-4 text-xs font-bold uppercase tracking-wide text-[#1f130c] transition hover:bg-[#f7deb0] xl:inline-flex"
-        >
-          Contacto comercial <ArrowRight className="size-4" aria-hidden="true" />
-        </a>
+        <div className="hidden sm:block">
+          <CommercialLink header />
+        </div>
 
         <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger asChild>
             <button
               type="button"
-              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-sm text-primary-foreground xl:hidden"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-sm text-primary-foreground lg:hidden"
               aria-label="Abrir menú de navegación"
             >
               <Menu className="size-6" aria-hidden="true" />
             </button>
           </SheetTrigger>
-          <SheetContent side="right" className="bg-background">
+          <SheetContent side="right" className="bg-background p-6">
             <SheetTitle className="font-display text-2xl">Menú</SheetTitle>
             <SheetDescription className="sr-only">
               Navegación por las secciones del sitio
@@ -117,13 +113,7 @@ export function SiteHeader() {
                 ))}
               </ul>
             </nav>
-            <a
-              href="#contacto"
-              onClick={() => setOpen(false)}
-              className="mt-8 flex min-h-12 items-center justify-center gap-2 bg-primary px-4 text-sm font-bold uppercase tracking-wide text-primary-foreground"
-            >
-              Contacto comercial <ArrowRight className="size-4" aria-hidden="true" />
-            </a>
+            <CommercialLink header onClick={() => setOpen(false)} />
           </SheetContent>
         </Sheet>
       </div>

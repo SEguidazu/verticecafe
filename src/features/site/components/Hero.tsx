@@ -1,60 +1,58 @@
-import { Button } from "@/components/ui/button";
-import texture from "@/assets/coffee-texture.jpg";
-import cup from "@/assets/coffee-cup.jpg";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Award, Bean, Coffee, Mountain, Truck } from "lucide-react";
+
+const highlights = [
+  [Bean, "Especialidad", "Café en grano"],
+  [Mountain, "Orígenes", "América y África"],
+  [Award, "Calidad", "Y consistencia"],
+  [Coffee, "Rendimiento", "Para tu negocio"],
+  [Truck, "Abastecimiento", "Confiable"],
+] as const;
 
 export function Hero() {
   return (
-    <section
-      id="inicio"
-      aria-labelledby="hero-title"
-      className="relative isolate overflow-hidden bg-[#082b22] text-primary-foreground"
-    >
-      <img
-        src={texture}
-        alt=""
-        width={1600}
-        height={1000}
-        className="absolute inset-0 -z-10 size-full object-cover opacity-35"
-      />
-      <div className="absolute inset-0 -z-10 bg-hero-overlay" aria-hidden="true" />
-      <div className="relative mx-auto grid min-h-[35rem] max-w-7xl items-center gap-10 px-5 py-16 md:min-h-[40rem] md:grid-cols-[1.05fr_.95fr] md:px-8 lg:min-h-[42rem]">
-        <div className="relative z-10 max-w-2xl pt-8 md:pt-0">
-          <p className="eyebrow flex items-center gap-3 text-gold-light before:h-px before:w-10 before:bg-gold-light">
+    <>
+      <section id="inicio" className="relative isolate overflow-hidden bg-[#100d09] text-white">
+        <div className="latte absolute inset-y-0 right-0 -z-10" aria-hidden />
+        <div className="mx-auto max-w-[1440px] px-[6%] py-7 md:py-[1.1vw]">
+          <p className="text-[11px] font-semibold uppercase tracking-[.34em] text-[#f5e1c6]">
             Café de especialidad
           </p>
-          <h1
-            id="hero-title"
-            className="mt-5 text-5xl leading-[0.94] sm:text-6xl md:text-7xl lg:text-8xl"
-          >
+          <h1 className="mt-2 font-sans text-[clamp(1.35rem,3vw,3.2rem)] font-extrabold uppercase leading-[1.07] tracking-[.065em]">
             Grandes orígenes.
-            <br />
-            <span className="text-primary-foreground/75">Una misma pasión.</span>
+            <span className="block text-[.88em] font-normal tracking-[.14em] text-[#e2d3c3]">
+              Una misma pasión.
+            </span>
           </h1>
-          <p className="mt-7 max-w-xl text-base leading-relaxed text-primary-foreground/85 sm:text-lg">
-            Cafés seleccionados en Latinoamérica, con información clara sobre su origen y una
-            propuesta pensada para disfrutar cada taza.
+          <p className="my-2 max-w-[23rem] text-sm leading-snug before:mb-2 before:block before:h-px before:w-14 before:bg-gold-light md:w-[40%]">
+            Cafés seleccionados en Latinoamérica y Etiopía por su calidad de especialidad, su perfil
+            en taza y su consistencia.
           </p>
-          <div className="mt-9">
-            <Button asChild variant="gold" size="lg">
-              <a href="#cafes">
-                Conocé nuestros cafés <ArrowRight className="size-4" aria-hidden="true" />
-              </a>
-            </Button>
-          </div>
+          <a
+            href="#cafes"
+            className="inline-flex min-h-11 items-center gap-5 rounded border border-[#f5e1c6] px-6 text-xs font-bold uppercase tracking-wider hover:bg-white/15"
+          >
+            Conocé nuestros cafés <ArrowRight aria-hidden size={18} />
+          </a>
         </div>
-        <div className="relative self-end md:absolute md:bottom-0 md:right-0 md:h-[94%] md:w-[52%]">
-          <div
-            className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-[#082b22] to-transparent md:hidden"
-            aria-hidden="true"
-          />
-          <img
-            src={cup}
-            alt="Taza de café VÉRTICE sobre una superficie de madera"
-            className="h-64 w-full object-cover object-center sm:h-80 md:h-full"
-          />
-        </div>
-      </div>
-    </section>
+      </section>
+      <ul className="grid grid-cols-2 gap-y-3 bg-[#f3e7d8] px-[4%] py-2.5 text-primary sm:flex sm:justify-center sm:divide-x sm:divide-[#987959]">
+        {highlights.map(([Icon, title, detail]) => (
+          <li
+            key={title}
+            className="flex items-center justify-center gap-2 last:col-span-2 sm:w-1/5 sm:flex-col lg:flex-row lg:gap-4"
+          >
+            <Icon
+              aria-hidden
+              strokeWidth={1.3}
+              className="size-7 shrink-0 text-[#53361e] lg:size-9"
+            />
+            <span className="w-28 text-[10px] uppercase sm:w-auto sm:text-center lg:text-left xl:text-xs">
+              <strong className="block font-extrabold tracking-wider">{title}</strong>
+              {detail}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </>
   );
 }

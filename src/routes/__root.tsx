@@ -19,9 +19,7 @@ function NotFoundComponent() {
       <div className="max-w-md text-center">
         <h1 className="text-7xl font-bold text-foreground">404</h1>
         <h2 className="mt-4 text-xl font-semibold text-foreground">Página no encontrada</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          La página que buscás no existe.
-        </p>
+        <p className="mt-2 text-sm text-muted-foreground">La página que buscás no existe.</p>
         <div className="mt-6">
           <Link
             to="/"
@@ -85,7 +83,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "description", content: "Marca argentina independiente de café de especialidad." },
       { name: "author", content: "VÉRTICE" },
       { property: "og:title", content: "VÉRTICE — Café de especialidad" },
-      { property: "og:description", content: "Marca argentina independiente de café de especialidad." },
+      {
+        property: "og:description",
+        content: "Marca argentina independiente de café de especialidad.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -94,7 +95,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap",
       },
       {
         rel: "stylesheet",
@@ -132,4 +133,3 @@ function RootComponent() {
     </QueryClientProvider>
   );
 }
-

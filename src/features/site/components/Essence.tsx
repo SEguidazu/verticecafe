@@ -1,31 +1,8 @@
-import { Award, Coffee, MapPinned } from "lucide-react";
 import cup from "@/assets/coffee-cup.jpg";
 
 export function Essence() {
   return (
     <section id="vertice" aria-labelledby="vertice-title" className="bg-background">
-      <div className="border-y border-border bg-[#fbf5e9]">
-        <ul className="mx-auto grid max-w-7xl divide-y divide-border px-5 py-4 sm:grid-cols-3 sm:divide-x sm:divide-y-0 md:px-8">
-          {[
-            ["Especialidad", "Datos técnicos confirmados", Award],
-            ["Orígenes", "Seleccionados en Latinoamérica", MapPinned],
-            ["Para gastronomía", "Cafés para hacer experiencias", Coffee],
-          ].map(([title, text, Icon]) => {
-            const FeatureIcon = Icon as typeof Award;
-            return (
-              <li key={title as string} className="flex items-center gap-3 px-3 py-3 sm:px-5">
-                <FeatureIcon className="size-7 shrink-0 text-gold-ink" aria-hidden="true" />
-                <span>
-                  <strong className="block text-xs uppercase tracking-wide">
-                    {title as string}
-                  </strong>
-                  <span className="text-xs text-muted-foreground">{text as string}</span>
-                </span>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
       <div className="mx-auto grid max-w-7xl items-stretch lg:grid-cols-[.95fr_1.05fr]">
         <figure className="min-h-72 overflow-hidden lg:min-h-[34rem]">
           <img

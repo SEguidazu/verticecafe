@@ -1,70 +1,98 @@
-import {
-  getAvailableCoffees,
-  getUpcomingCoffees,
-  SCORE_DISCLAIMER,
-} from "@/features/catalog/data/catalog.repository";
-import { SectionHeading } from "@/features/site/components/SectionHeading";
+import { useRef, useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { getCoffees } from "../data/catalog.repository";
+import type { CoffeeProduct } from "../data/types";
 import { CoffeeCard } from "./CoffeeCard";
+import { CoffeeSpecs, Label } from "./CoffeeSpecs";
 
 export function CatalogSection() {
-  const coffees = getAvailableCoffees();
-  const upcoming = getUpcomingCoffees();
+  const coffees = getCoffees();
+  const [selected, setSelected] = useState<CoffeeProduct | null>(coffees[0] ?? null);
+  const [preview, setPreview] = useState<CoffeeProduct | null>(null);
+  const list = useRef<HTMLDivElement>(null);
+  function move(direction: number) {
+    const el = list.current;
+    if (el)
+      el.scrollBy({
+        left: direction * el.clientWidth * 0.8,
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "instant"
+          : "smooth",
+      });
+  }
   return (
-    <>
-      <section
-        id="cafes"
-        aria-labelledby="catalogo-title"
-        className="relative overflow-hidden bg-[#f8f2e8]"
-      >
-        <div className="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
-          <SectionHeading
-            id="catalogo-title"
-            eyebrow="Nuestros cafés"
-            title="Orígenes que cuentan una historia."
-            intro="Cafés en grano de 1 kg, seleccionados por su procedencia y perfil sensorial."
-          />
-          <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {coffees.map((c) => (
-              <CoffeeCard key={c.slug} coffee={c} />
-            ))}
+    <section id="cafes" aria-labelledby="cafes-title" className="bg-[#f9f1e7] text-primary">
+      <div className="mx-auto max-w-[1480px] px-[4%] py-3">
+        <div className="mb-1 flex flex-wrap items-center gap-x-10 gap-y-2">
+          <h2
+            id="cafes-title"
+            className="flex items-center gap-3 font-sans text-xl font-extrabold uppercase tracking-[.11em] before:h-px before:w-10 before:bg-accent sm:text-2xl"
+          >
+            Nuestros cafés
+          </h2>
+          <p className="font-display text-xl font-semibold">
+            10 variedades con identidad propia, pensadas para la gastronomía.
+          </p>
+        </div>
+        <div className="grid items-start gap-4 lg:grid-cols-[1.48fr_1fr]">
+          <div className="min-w-0">
+            <div
+              ref={list}
+              className="flex snap-x snap-mandatory gap-2 overflow-x-auto p-1.5 lg:grid lg:grid-cols-5 lg:overflow-visible"
+            >
+              {coffees.map((coffee) => (
+                <CoffeeCard
+                  key={coffee.slug}
+                  coffee={coffee}
+                  active={selected === coffee}
+                  onPreview={setPreview}
+                  onSelect={() => {
+                    setSelected(coffee);
+                    setPreview(null);
+                  }}
+                />
+              ))}
+            </div>
+            <div className="flex items-center justify-between lg:hidden">
+              <button
+                aria-label="Cafés anteriores"
+                className="grid size-11 place-items-center"
+                onClick={() => move(-1)}
+              >
+                <ChevronLeft />
+              </button>
+              <span className="text-xs">Deslizá y elegí un café</span>
+              <button
+                aria-label="Cafés siguientes"
+                className="grid size-11 place-items-center"
+                onClick={() => move(1)}
+              >
+                <ChevronRight />
+              </button>
+            </div>
           </div>
-          <p className="mt-8 text-xs text-muted-foreground">{SCORE_DISCLAIMER}</p>
-          <div className="mt-14 grid gap-6 border-t border-border pt-10 lg:grid-cols-[.75fr_1.25fr]">
-            <p className="eyebrow text-gold-ink">Cómo leer un café VÉRTICE</p>
-            <p className="max-w-3xl leading-relaxed text-muted-foreground">
-              El país, la región, la variedad y el proceso ayudan a entender el recorrido de cada
-              café. Las notas sensoriales son una guía para anticipar lo que puede expresar en taza.
-            </p>
+          <div className="relative self-stretch" aria-live="polite">
+            {selected && (
+              <CoffeeSpecs
+                coffee={selected}
+                onClose={() => {
+                  list.current?.querySelector<HTMLButtonElement>('[aria-pressed="true"]')?.focus();
+                  setSelected(null);
+                  setPreview(null);
+                }}
+              />
+            )}
+            {preview && (
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-0 overflow-hidden rounded-lg border bg-white p-1 shadow-sm max-lg:hidden"
+              >
+                <Label coffee={preview} />
+              </div>
+            )}
           </div>
         </div>
-      </section>
-
-      <section
-        aria-labelledby="proximamente-title"
-        className="border-y border-border bg-background"
-      >
-        <div className="mx-auto max-w-7xl px-5 py-18 md:px-8 md:py-24">
-          <SectionHeading
-            id="proximamente-title"
-            eyebrow="Próximamente"
-            title="Orígenes en camino"
-            intro="Estos cafés todavía no están disponibles."
-          />
-          <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-            {upcoming.map((u) => (
-              <li key={u.slug} className="flex flex-col border border-dashed border-input p-5">
-                <p className="eyebrow text-muted-foreground">{u.country}</p>
-                <p className="mt-3 font-display text-xl leading-snug">{u.name}</p>
-                <span className="mt-auto pt-6">
-                  <span className="inline-block rounded-full border border-gold-ink px-3 py-1 text-xs font-semibold text-gold-ink">
-                    Próximamente
-                  </span>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }
