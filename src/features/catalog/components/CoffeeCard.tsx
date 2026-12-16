@@ -26,7 +26,7 @@ export function CoffeeCard({ coffee, active, onPreview, onSelect }: Props) {
         if (event.key === "Escape") onPreview(null);
       }}
       className={cn(
-        "group relative aspect-[.76] w-[40%] max-w-44 shrink-0 cursor-pointer snap-start rounded-lg border-2 p-1 transition-colors sm:w-[24%] lg:w-full",
+        "group relative w-[40%] max-w-44 shrink-0 cursor-pointer snap-start rounded-lg border-2 p-1 transition-colors sm:w-[24%] lg:w-full",
         active ? "border-[#af751d]" : "border-transparent hover:border-[#af751d]/50",
       )}
     >

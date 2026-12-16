@@ -10,7 +10,7 @@ const products: CoffeeProduct[] = [
     variety: "Red Catuaí",
     process: "Lavado",
     label: "/cafes/bolivia-etiqueta.png",
-    pack: "",
+    pack: "/cafes/bolivia.webp",
   },
   {
     slug: "bourbon",
@@ -22,7 +22,7 @@ const products: CoffeeProduct[] = [
     variety: "Bourbon",
     process: "Natural",
     label: "/cafes/bourbon-etiqueta.jpeg",
-    pack: "",
+    pack: "/cafes/bourbon.webp",
   },
   {
     slug: "pedra-azul",
@@ -35,7 +35,7 @@ const products: CoffeeProduct[] = [
     variety: "Blend de variedades",
     process: "Natural",
     label: "/cafes/pedra-azul-etiqueta.jpeg",
-    pack: "",
+    pack: "/cafes/pedra-azul.webp",
   },
   {
     slug: "brasil-catuai",
@@ -47,7 +47,7 @@ const products: CoffeeProduct[] = [
     variety: "Catuaí",
     process: "Natural",
     label: "/cafes/brasil-catuai-etiqueta.png",
-    pack: "",
+    pack: "/cafes/brasil-catuai.webp",
   },
   {
     slug: "excelso",
@@ -60,7 +60,7 @@ const products: CoffeeProduct[] = [
     variety: "Castillo 60%, Caturra 30% y Típica 10%",
     process: "Lavado",
     label: "/cafes/excelso-etiqueta.jpeg",
-    pack: "",
+    pack: "/cafes/excelso.webp",
   },
   {
     slug: "guanes",
@@ -73,7 +73,7 @@ const products: CoffeeProduct[] = [
     variety: "Castillo 57%, Caturra 39% y Típica 4%",
     process: "Lavado",
     label: "/cafes/guanes-etiqueta.jpeg",
-    pack: "",
+    pack: "/cafes/guanes.webp",
   },
   {
     slug: "costa-rica",
@@ -86,7 +86,7 @@ const products: CoffeeProduct[] = [
     variety: "SL28",
     process: "Yellow Honey",
     label: "/cafes/costa-rica-etiqueta.png",
-    pack: "",
+    pack: "/cafes/costa-rica.webp",
   },
   {
     slug: "el-salvador",
@@ -98,7 +98,7 @@ const products: CoffeeProduct[] = [
     variety: "Blend",
     process: "Lavado",
     label: "/cafes/el-salvador-etiqueta.png",
-    pack: "",
+    pack: "/cafes/el-salvador.webp",
   },
   {
     slug: "etiopia",
@@ -110,7 +110,7 @@ const products: CoffeeProduct[] = [
     variety: "Blend",
     process: "Natural",
     label: "/cafes/etiopia-etiqueta.png",
-    pack: "",
+    pack: "/cafes/etiopia.webp",
   },
   {
     slug: "peru",
@@ -122,7 +122,7 @@ const products: CoffeeProduct[] = [
     variety: "Catuaí",
     process: "Natural",
     label: "/cafes/peru-etiqueta.png",
-    pack: "",
+    pack: "/cafes/peru.webp",
   },
 ];
 export function getCoffees(): readonly CoffeeProduct[] {

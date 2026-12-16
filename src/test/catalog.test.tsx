@@ -12,10 +12,15 @@ it("permite previsualizar sin cambiar la consulta, seleccionar cada café y ampl
   const initial = link().href;
   for (const coffee of coffees) {
     const card = screen.getByRole("button", { name: coffee.country + " · " + coffee.name });
+    expect(card.querySelector("img")).toHaveAttribute("src", `/cafes/${coffee.slug}.webp`);
     const before = link().href;
     fireEvent.focus(card);
     expect(link().href).toBe(before);
     fireEvent.click(card);
+    expect(screen.getByRole("complementary").querySelector("img")).toHaveAttribute(
+      "src",
+      coffee.pack,
+    );
     const url = new URL(link().href);
     expect(url.origin + url.pathname).toBe("https://wa.me/5491133541466");
     expect(url.searchParams.get("text")).toContain(coffee.name);

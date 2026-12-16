@@ -161,13 +161,3 @@
  mask-image: linear-gradient(transparent, black 25%);
  }
 }
-.sample-pack {
- display:block;
- position:relative;
- margin:auto;
- width:94%;
- aspect-ratio:.74;
- border-radius:2% 2% 6% 6%;
- background:linear-gradient(to bottom,#e1d6c6 2%,#fff9ed 4%,#d6c8b6 5%,transparent 7%,transparent 95%,#c8b6a1 99%),linear-gradient(95deg,#cdbca4,#fff9f0 12%,#faf4ea 70%,#f0e4d3 91%,#bbac95);
- box-shadow:0 5px 6px -3px #4f2e1570,inset 0 0 4px #ac927566;
-}
