@@ -16,7 +16,7 @@ export function CommercialLink({
   onClick?: () => void;
 }) {
   const message = coffee
-    ? `Hola, quisiera consultar por el café Vértice ${coffee.name} (${coffee.country}).`
+    ? `Hola, quisiera consultar por el café Vértice ${coffee.name} (${coffee.country}${coffee.region ? ", " + coffee.region : ""}).`
     : proposal
       ? "Hola, quisiera solicitar una propuesta comercial de Vértice para mi negocio."
       : "Hola, quisiera hablar con un asesor comercial de Vértice para gastronomía.";
@@ -34,7 +34,7 @@ export function CommercialLink({
       onClick={onClick}
       className={cn(
         "inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 text-center text-[11px] font-extrabold uppercase transition hover:brightness-110",
-        coffee ? "w-full bg-primary text-white" : "bg-[#f5e1c6] text-primary",
+        coffee ? "w-full bg-[#0c352b] text-white" : "bg-[#f5e1c6] text-primary",
       )}
     >
       <WhatsAppIcon />

@@ -21,6 +21,12 @@ it("permite previsualizar sin cambiar la consulta, seleccionar cada café y ampl
       "src",
       coffee.pack,
     );
+    const panel = screen.getByRole("complementary");
+    expect(panel).toHaveTextContent("Puntaje SCA" + coffee.supplierScore);
+    expect(panel).toHaveTextContent(coffee.description);
+    expect(panel).toHaveTextContent(coffee.sensoryProfile);
+    expect(panel).toHaveTextContent(coffee.region ?? "TuesteMedio");
+    expect(panel.querySelectorAll("dt")).toHaveLength(5);
     const url = new URL(link().href);
     expect(url.origin + url.pathname).toBe("https://wa.me/5491133541466");
     expect(url.searchParams.get("text")).toContain(coffee.name);

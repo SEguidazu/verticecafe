@@ -22,8 +22,8 @@ export function CatalogSection() {
   }
   return (
     <section id="cafes" aria-labelledby="cafes-title" className="bg-[#f9f1e7] text-primary">
-      <div className="mx-auto max-w-[1480px] px-[4%] py-3">
-        <div className="mb-1 flex flex-wrap items-center gap-x-10 gap-y-2">
+      <div className="mx-auto max-w-[1480px] px-[4%] py-8 lg:py-12">
+        <div className="mb-4 flex flex-wrap items-center gap-x-10 gap-y-2">
           <h2
             id="cafes-title"
             className="flex items-center gap-3 font-sans text-xl font-extrabold uppercase tracking-[.11em] before:h-px before:w-10 before:bg-accent sm:text-2xl"
@@ -34,7 +34,7 @@ export function CatalogSection() {
             10 variedades con identidad propia, pensadas para la gastronomía.
           </p>
         </div>
-        <div className="grid items-start gap-4 lg:grid-cols-[1.48fr_1fr]">
+        <div className="grid items-center gap-4 lg:grid-cols-[1.15fr_1fr]">
           <div className="min-w-0">
             <div
               ref={list}
@@ -85,7 +85,7 @@ export function CatalogSection() {
             {preview && (
               <div
                 aria-hidden
-                className="pointer-events-none absolute inset-0 overflow-hidden rounded-lg border bg-white p-1 shadow-sm max-lg:hidden"
+                className="pointer-events-none absolute inset-0 overflow-hidden rounded-xl border border-[#dbc9b4] bg-[#fbf2e5] p-2 shadow-sm max-lg:hidden"
               >
                 <Label coffee={preview} />
               </div>
