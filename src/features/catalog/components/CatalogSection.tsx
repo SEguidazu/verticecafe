@@ -3,7 +3,8 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { getCoffees } from "../data/catalog.repository";
 import type { CoffeeProduct } from "../data/types";
 import { CoffeeCard } from "./CoffeeCard";
-import { CoffeeSpecs, Label } from "./CoffeeSpecs";
+import { CoffeeLabel } from "./CoffeeLabel";
+import { CoffeeSpecs } from "./CoffeeSpecs";
 
 export function CatalogSection() {
   const coffees = getCoffees();
@@ -87,7 +88,7 @@ export function CatalogSection() {
                 aria-hidden
                 className="pointer-events-none absolute inset-0 overflow-hidden rounded-xl border border-[#dbc9b4] bg-[#fbf2e5] p-2 shadow-sm max-lg:hidden"
               >
-                <Label coffee={preview} />
+                <CoffeeLabel coffee={preview} />
               </div>
             )}
           </div>

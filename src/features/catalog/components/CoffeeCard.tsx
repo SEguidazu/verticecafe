@@ -1,3 +1,4 @@
+import { CoffeeLabel } from "./CoffeeLabel";
 import { Pack } from "./Pack";
 import type { CoffeeProduct } from "../data/types";
 import { cn } from "@/lib/utils";
@@ -31,11 +32,12 @@ export function CoffeeCard({ coffee, active, onPreview, onSelect }: Props) {
       )}
     >
       <Pack coffee={coffee} />
-      <img
-        alt=""
-        src={coffee.label}
-        className="pointer-events-none absolute inset-0 hidden size-full rounded-md bg-white object-contain max-lg:group-hover:block max-lg:group-focus-visible:block"
-      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 hidden rounded-md bg-[#fbf2e5] max-lg:group-hover:block max-lg:group-focus-visible:block"
+      >
+        <CoffeeLabel coffee={coffee} />
+      </span>
     </button>
   );
 }

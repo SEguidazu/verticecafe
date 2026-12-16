@@ -26,6 +26,7 @@ const products: CoffeeProduct[] = [
     variety: "Bourbon",
     process: "Natural",
     label: "/cafes/bourbon-etiqueta.jpeg",
+    hasWideLabelMargin: true,
     pack: "/cafes/bourbon.webp",
   },
   {
@@ -40,6 +41,7 @@ const products: CoffeeProduct[] = [
     variety: "Blend de variedades",
     process: "Natural",
     label: "/cafes/pedra-azul-etiqueta.jpeg",
+    hasWideLabelMargin: true,
     pack: "/cafes/pedra-azul.webp",
   },
   {
@@ -67,6 +69,7 @@ const products: CoffeeProduct[] = [
     variety: "Castillo 60%, Caturra 30% y Típica 10%",
     process: "Lavado",
     label: "/cafes/excelso-etiqueta.jpeg",
+    hasWideLabelMargin: true,
     pack: "/cafes/excelso.webp",
   },
   {
@@ -80,6 +83,7 @@ const products: CoffeeProduct[] = [
     variety: "Castillo 57%, Caturra 39% y Típica 4%",
     process: "Lavado",
     label: "/cafes/guanes-etiqueta.jpeg",
+    hasWideLabelMargin: true,
     pack: "/cafes/guanes.webp",
   },
   {

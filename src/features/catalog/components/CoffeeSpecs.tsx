@@ -14,19 +14,7 @@ import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/
 import { CommercialLink } from "@/features/contact/components/CommercialLink";
 import type { CoffeeProduct } from "../data/types";
 
-export function Label({ coffee }: { coffee: CoffeeProduct }) {
-  return (
-    <img
-      src={coffee.label}
-      alt={`Etiqueta de ${coffee.country} · ${coffee.name}, ${coffee.supplierScore} puntos informados`}
-      className={
-        coffee.label.endsWith(".jpeg")
-          ? "size-full object-contain scale-[1.42]"
-          : "size-full object-contain"
-      }
-    />
-  );
-}
+import { CoffeeLabel } from "./CoffeeLabel";
 
 export function CoffeeSpecs({ coffee, onClose }: { coffee: CoffeeProduct; onClose: () => void }) {
   const rows: [LucideIcon, string, string][] = [
@@ -63,13 +51,13 @@ export function CoffeeSpecs({ coffee, onClose }: { coffee: CoffeeProduct; onClos
         </DialogTrigger>
         <DialogContent
           aria-describedby={undefined}
-          className="max-h-[94dvh] w-[95vw] max-w-2xl overflow-auto bg-white p-3"
+          className="max-h-[94dvh] w-[95vw] max-w-2xl overflow-auto bg-[#fbf2e5] p-3"
         >
           <DialogTitle className="pr-9 font-sans text-base">
             {coffee.country} · {coffee.name}
           </DialogTitle>
           <div className="h-[76dvh] overflow-hidden">
-            <Label coffee={coffee} />
+            <CoffeeLabel coffee={coffee} />
           </div>
         </DialogContent>
       </Dialog>

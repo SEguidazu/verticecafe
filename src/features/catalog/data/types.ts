@@ -10,5 +10,6 @@ export interface CoffeeProduct {
   variety: string;
   process: string;
   label: string;
+  hasWideLabelMargin?: boolean;
   pack: string;
 }
