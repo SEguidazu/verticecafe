@@ -22,12 +22,12 @@ it("conecta la ruta comercial con la portada y el formulario", () => {
     "/gastronomia",
   );
   expect(nav.getByRole("link", { name: "Nuestros cafés" })).toHaveAttribute("href", "/#cafes");
-  expect(nav.getByRole("link", { name: "Contacto" })).toHaveAttribute("href", "#contacto");
+  expect(nav.getByRole("link", { name: "Contacto" })).toHaveAttribute("href", "/#contacto");
   expect(screen.getByRole("link", { name: /Solicitá una propuesta/ })).toHaveAttribute(
     "href",
-    "#contacto",
+    "#solicitar-propuesta",
   );
-  expect(screen.getByRole("form")).toHaveAttribute("id", "contacto");
+  expect(screen.getByRole("form")).toHaveAttribute("id", "solicitar-propuesta");
   expect(
     within(screen.getByRole("list", { name: "Beneficios para gastronomía" })).getAllByRole(
       "listitem",

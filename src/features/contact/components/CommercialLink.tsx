@@ -30,7 +30,7 @@ export function CommercialLink({
       : "Hablá con un asesor comercial";
   return (
     <a
-      href={href}
+      href={proposal && href === "#contacto" ? "/#contacto" : href}
       onClick={onClick}
       className={cn(
         "inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 text-center text-[11px] font-extrabold uppercase transition hover:brightness-110",

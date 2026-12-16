@@ -62,7 +62,7 @@ export function Gastronomy() {
             asChild
             className="h-auto min-h-11 max-w-full gap-3 whitespace-normal bg-[#f3c783] px-4 py-2 text-center text-xs font-extrabold uppercase text-primary hover:bg-[#f5e1c6] sm:px-6"
           >
-            <a href="#contacto">
+            <a href="#solicitar-propuesta">
               <WhatsAppIcon />
               Solicitá una propuesta comercial
               <ArrowRight aria-hidden />

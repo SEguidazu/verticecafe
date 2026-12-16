@@ -65,5 +65,5 @@ export const PROFESSIONAL_PILLARS = [
 
 export function navigationHref(id: (typeof NAV_ITEMS)[number]["id"], gastronomy = false) {
   if (id === "gastronomia") return "/gastronomia";
-  return gastronomy && id !== "contacto" ? "/#" + id : "#" + id;
+  return gastronomy ? "/#" + id : "#" + id;
 }

@@ -33,7 +33,7 @@ export function ProposalForm() {
   }
   return (
     <form
-      id="contacto"
+      id="solicitar-propuesta"
       method="dialog"
       noValidate
       aria-labelledby="proposal-title"

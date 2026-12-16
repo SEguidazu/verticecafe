@@ -16,6 +16,13 @@ function useActiveSection(ids: readonly string[]) {
   const [active, setActive] = useState<string>("inicio");
   useEffect(() => {
     function update() {
+      const atBottom =
+        window.scrollY > 0 &&
+        window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+      if (atBottom && document.getElementById("contacto")) {
+        setActive("contacto");
+        return;
+      }
       const current = ids
         .map((id) => ({
           id,
